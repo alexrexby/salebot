@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Лиды</h1>
+<div class="card">
+  <table>
+    <tr><th>ID</th><th>Имя</th><th>Телефон</th><th>Email</th><th>Статус</th><th>Создан</th></tr>
+    {% for l in items %}
+    <tr>
+      <td>{{ l.id }}</td>
+      <td>{{ l.name or '—' }}</td>
+      <td>{{ l.phone or '—' }}</td>
+      <td>{{ l.email or '—' }}</td>
+      <td>
+        {% if l.status == 'paid' %}<span class="pill ok">оплатил</span>
+        {% elif l.status == 'booked' %}<span class="pill">записан</span>
+        {% elif l.status == 'handoff' %}<span class="pill warn">передан</span>
+        {% else %}<span class="pill">новый</span>{% endif %}
+      </td>
+      <td class="muted">{{ l.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="muted">Пока нет лидов.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

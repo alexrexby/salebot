@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SaleBot — админка</title>
+  <style>
+    :root { --bg:#0f1115; --panel:#171a21; --line:#262b36; --text:#e6e8ee; --muted:#8b93a3; --accent:#3b82f6; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background:var(--bg); color:var(--text); }
+    header { background:var(--panel); border-bottom:1px solid var(--line); padding:12px 20px; display:flex; gap:18px; align-items:center; }
+    header a { color:var(--muted); text-decoration:none; font-size:14px; }
+    header a.active, header a:hover { color:var(--text); }
+    header .brand { font-weight:700; color:var(--text); margin-right:10px; }
+    header .spacer { flex:1; }
+    main { max-width:980px; margin:24px auto; padding:0 20px; }
+    h1 { font-size:20px; margin:0 0 16px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px; margin-bottom:16px; }
+    table { width:100%; border-collapse:collapse; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); font-size:14px; vertical-align:top; }
+    th { color:var(--muted); font-weight:600; }
+    input, textarea, select { width:100%; background:#0c0e12; border:1px solid var(--line); color:var(--text); border-radius:8px; padding:8px 10px; font-size:14px; }
+    textarea { min-height:80px; resize:vertical; }
+    label { display:block; font-size:13px; color:var(--muted); margin:8px 0 4px; }
+    .row { display:flex; gap:12px; flex-wrap:wrap; }
+    .row > div { flex:1; min-width:160px; }
+    button, .btn { background:var(--accent); color:#fff; border:none; border-radius:8px; padding:8px 14px; font-size:14px; cursor:pointer; text-decoration:none; display:inline-block; }
+    .btn-ghost { background:transparent; border:1px solid var(--line); color:var(--muted); }
+    .btn-danger { background:#3a1f23; color:#f1a5af; border:1px solid #5a2b32; }
+    .chk { display:flex; align-items:center; gap:8px; }
+    .chk input { width:auto; }
+    .pill { font-size:12px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+    .pill.ok { color:#86efac; border-color:#2f5a3a; }
+    .pill.warn { color:#fbbf24; border-color:#5a4a1f; }
+    .muted { color:var(--muted); font-size:13px; }
+  </style>
+</head>
+<body>
+  {% if request.url.path != '/admin/login' %}
+  <header>
+    <span class="brand">SaleBot</span>
+    <a href="/admin/products" class="{{ 'active' if active=='products' }}">Продукты</a>
+    <a href="/admin/knowledge" class="{{ 'active' if active=='knowledge' }}">База знаний</a>
+    <a href="/admin/credentials" class="{{ 'active' if active=='credentials' }}">Креды</a>
+    <a href="/admin/conversations" class="{{ 'active' if active=='conversations' }}">Диалоги</a>
+    <a href="/admin/leads" class="{{ 'active' if active=='leads' }}">Лиды</a>
+    <span class="spacer"></span>
+    <a href="/admin/logout">Выйти</a>
+  </header>
+  {% endif %}
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

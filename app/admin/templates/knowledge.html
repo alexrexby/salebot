@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>База знаний</h1>
+<p class="muted">Факты, FAQ, условия. Бот отвечает только на основе этих записей.</p>
+
+<div class="card">
+  <h3 style="margin-top:0;">Добавить запись</h3>
+  <form method="post" action="/admin/knowledge">
+    <label>Заголовок</label>
+    <input name="title" required>
+    <label>Содержимое</label>
+    <textarea name="content" required></textarea>
+    <div style="margin-top:12px;"><button type="submit">Добавить</button></div>
+  </form>
+</div>
+
+{% for k in items %}
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <strong>{{ k.title }}</strong>
+    <form method="post" action="/admin/knowledge/{{ k.id }}/delete"
+          onsubmit="return confirm('Удалить запись?')">
+      <button class="btn-danger" type="submit">Удалить</button>
+    </form>
+  </div>
+  <p style="white-space:pre-wrap; margin:8px 0 0;">{{ k.content }}</p>
+</div>
+{% else %}
+<p class="muted">База знаний пуста.</p>
+{% endfor %}
+{% endblock %}

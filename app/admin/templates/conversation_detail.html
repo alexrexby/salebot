@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Диалог #{{ conv.id }} — tg_user_id {{ conv.tg_user_id }}</h1>
+<div class="card">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <span>Статус:
+      {% if conv.status == 'escalated' %}<span class="pill warn">передан человеку</span>
+      {% else %}<span class="pill ok">{{ conv.status }}</span>{% endif %}
+    </span>
+    {% if conv.status == 'escalated' %}
+    <form method="post" action="/admin/conversations/{{ conv.id }}/resume">
+      <button type="submit">Вернуть боту</button>
+    </form>
+    {% endif %}
+  </div>
+</div>
+<div class="card">
+  {% for m in msgs %}
+  <div style="margin-bottom:12px;">
+    <div class="muted">{{ '👤 Клиент' if m.role=='user' else '🤖 Бот' }} · {{ m.created_at.strftime('%Y-%m-%d %H:%M') }}</div>
+    <div style="white-space:pre-wrap;">{{ m.content }}</div>
+  </div>
+  {% else %}
+  <p class="muted">Сообщений нет.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Диалоги</h1>
+<div class="card">
+  <table>
+    <tr><th>ID</th><th>tg_user_id</th><th>Статус</th><th>Обновлён</th><th></th></tr>
+    {% for c in items %}
+    <tr>
+      <td>{{ c.id }}</td>
+      <td>{{ c.tg_user_id }}</td>
+      <td>
+        {% if c.status == 'escalated' %}<span class="pill warn">передан человеку</span>
+        {% elif c.status == 'closed' %}<span class="pill">закрыт</span>
+        {% else %}<span class="pill ok">активен</span>{% endif %}
+        {% if c.business_connection_id %}<span class="pill">business</span>{% endif %}
+      </td>
+      <td class="muted">{{ c.updated_at.strftime('%Y-%m-%d %H:%M') }}</td>
+      <td><a class="btn btn-ghost" href="/admin/conversations/{{ c.id }}">Открыть</a></td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5" class="muted">Пока нет диалогов.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Продукты</h1>
+
+<div class="card">
+  <h3 style="margin-top:0;">Добавить продукт</h3>
+  <form method="post" action="/admin/products">
+    <div class="row">
+      <div><label>Название</label><input name="name" required></div>
+      <div><label>Цена, ₽</label><input name="price" type="number" step="0.01" value="0"></div>
+    </div>
+    <label>Описание</label>
+    <textarea name="description"></textarea>
+    <label>Текст выдачи после оплаты (доступ/ссылка)</label>
+    <textarea name="delivery_text"></textarea>
+    <div class="chk" style="margin-top:10px;">
+      <input type="checkbox" name="is_low_ticket" checked id="lt">
+      <label for="lt" style="margin:0;">Низкий чек (бот закрывает на оплату сам)</label>
+    </div>
+    <div style="margin-top:12px;"><button type="submit">Добавить</button></div>
+  </form>
+</div>
+
+{% for p in items %}
+<div class="card">
+  <form method="post" action="/admin/products/{{ p.id }}/edit">
+    <div class="row">
+      <div><label>Название</label><input name="name" value="{{ p.name }}"></div>
+      <div><label>Цена, ₽</label><input name="price" type="number" step="0.01" value="{{ p.price }}"></div>
+    </div>
+    <label>Описание</label>
+    <textarea name="description">{{ p.description }}</textarea>
+    <label>Текст выдачи после оплаты</label>
+    <textarea name="delivery_text">{{ p.delivery_text }}</textarea>
+    <div class="row" style="margin-top:10px;">
+      <div class="chk"><input type="checkbox" name="is_low_ticket" {{ 'checked' if p.is_low_ticket }}><label style="margin:0;">Низкий чек</label></div>
+      <div class="chk"><input type="checkbox" name="active" {{ 'checked' if p.active }}><label style="margin:0;">Активен</label></div>
+    </div>
+    <div style="margin-top:12px; display:flex; gap:8px;">
+      <button type="submit">Сохранить</button>
+    </div>
+  </form>
+  <form method="post" action="/admin/products/{{ p.id }}/delete" style="margin-top:8px;"
+        onsubmit="return confirm('Удалить продукт?')">
+    <button class="btn-danger" type="submit">Удалить</button>
+  </form>
+</div>
+{% else %}
+<p class="muted">Пока нет продуктов.</p>
+{% endfor %}
+{% endblock %}
